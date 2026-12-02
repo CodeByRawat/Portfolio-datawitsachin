@@ -13,6 +13,7 @@ import { ArrowDownRight, Laptop, MountainSnow, Wifi, X } from 'lucide-react'
 import { Preloader } from './components/Preloader'
 import { ContactModal, fromDentalAd } from './components/ContactModal'
 import { DentalSites } from './components/DentalSites'
+import { Templates } from './components/Templates'
 
 export const args = {
   name: 'Sachin',
@@ -111,6 +112,9 @@ export default function Home(props: Props) {
 
       {/* ── Recent work ──────────────────────────────────── */}
       <WorkList />
+
+      {/* ── Website templates ───────────────────────────── */}
+      <Templates />
 
       {/* ── Dental websites ──────────────────────────────── */}
       <DentalSites />
