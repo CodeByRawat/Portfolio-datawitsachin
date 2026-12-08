@@ -109,7 +109,8 @@ export default function Home(props: Props) {
       <section id="about" className="relative mx-auto max-w-[1180px] px-6 pb-24 pt-20 sm:px-10 md:pb-36 md:pt-36">
         <div className="grid gap-10 md:grid-cols-[1.7fr_1fr] md:gap-20">
           <ScrollRevealText
-            text="I help architecture & interior design studios worldwide attract high-value projects through premium website design that builds trust and converts visitors"
+            text="I help architecture & interior design studios worldwide attract high-value projects and clients through premium website design that builds trust and converts visitors"
+            highlights={['architecture & interior design studios', 'attract high-value projects and clients']}
             className="text-[1.6rem] font-medium uppercase leading-[1.2] tracking-[-0.01em] text-ink sm:text-[2.3rem]"
           />
           <div>
@@ -352,6 +353,35 @@ const PROJECTS: { title: string; service: string; color: string; image: string; 
     color: '#1d2430',
     image: '/work/meridian.jpg',
     url: 'https://meridian-residences-by-sachin.vercel.app',
+  },
+  // Sachin's own website themes
+  {
+    title: 'Orren Studio',
+    service: 'Design & development by Sachin',
+    color: '#d9d3c7',
+    image: '/templates/orren-studio.webp',
+    url: 'https://orren-studio-html.vercel.app',
+  },
+  {
+    title: 'Maison Ardelle',
+    service: 'Design & development by Sachin',
+    color: '#e8e1d6',
+    image: '/templates/maison-ardelle.webp',
+    url: 'https://maison-ardelle-html.vercel.app',
+  },
+  {
+    title: 'Maison Olea',
+    service: 'Design & development by Sachin',
+    color: '#d7dccb',
+    image: '/templates/maison-olea.webp',
+    url: 'https://maison-olea-html.vercel.app',
+  },
+  {
+    title: 'SOLVÉRA',
+    service: 'Design & development by Sachin',
+    color: '#2b2724',
+    image: '/templates/solvera.webp',
+    url: 'https://solvera-html.vercel.app',
   },
 ]
 
