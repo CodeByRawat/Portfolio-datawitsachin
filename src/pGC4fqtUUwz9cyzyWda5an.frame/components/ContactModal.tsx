@@ -25,9 +25,12 @@ const label = 'block text-xs uppercase tracking-[0.14em] text-ink/60'
 
 // Visitors from the dental ads land on the homepage with ?quote=dental, and the form opens for them.
 export const fromDentalAd = () => new URLSearchParams(window.location.search).get('quote') === 'dental'
+// "Book a call with me" buttons on the portfolio sites land on ?book=call, and the form opens for them.
+export const fromBookCall = () => new URLSearchParams(window.location.search).get('book') === 'call'
 
 export function ContactModal({ open, onClose, email }: { open: boolean; onClose: () => void; email: string }) {
   const dental = fromDentalAd()
+  const book = fromBookCall()
   const [sent, setSent] = useState(false)
   const [error, setError] = useState('')
   const [need, setNeed] = useState(NEEDS[0])
@@ -70,7 +73,7 @@ export function ContactModal({ open, onClose, email }: { open: boolean; onClose:
       return
     }
     sendToSheet({
-      form: dental ? 'UK dental ad (homepage)' : 'Get in touch',
+      form: dental ? 'UK dental ad (homepage)' : book ? 'Book a call (portfolio site)' : 'Get in touch',
       name: d.name.trim(),
       email: d.email?.trim() || '',
       phone,
@@ -127,9 +130,9 @@ export function ContactModal({ open, onClose, email }: { open: boolean; onClose:
               </div>
             ) : (
               <form onSubmit={submit} noValidate>
-                <p className={label}>{dental ? 'Dental websites' : 'Get in touch'}</p>
+                <p className={label}>{dental ? 'Dental websites' : book ? 'Book a call' : 'Get in touch'}</p>
                 <h2 id="contact-title" className="mt-4 text-[32px] leading-[1.1] tracking-[-0.02em]">
-                  {dental ? 'Get a quote for your practice' : 'Tell me about your project'}
+                  {dental ? 'Get a quote for your practice' : book ? 'Book a call with me' : 'Tell me about your project'}
                 </h2>
                 {dental && (
                   <p className="mt-4 text-[15px] leading-[1.6] text-ink/70">

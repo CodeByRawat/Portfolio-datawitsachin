@@ -8,18 +8,18 @@ import {
   useSpring,
   useTransform,
 } from 'framer-motion'
-import { ArrowDownRight, Laptop, MountainSnow, Wifi, X } from 'lucide-react'
+import { ArrowDownRight } from 'lucide-react'
 
 import { Preloader } from './components/Preloader'
-import { ContactModal, fromDentalAd } from './components/ContactModal'
-import { DentalSites } from './components/DentalSites'
-import { Templates } from './components/Templates'
+import { ContactModal, fromBookCall, fromDentalAd } from './components/ContactModal'
+import { BuildingLines } from './components/BuildingLines'
+import { ScrollRevealText } from './components/ScrollRevealText'
 
 export const args = {
   name: 'Sachin',
   photo: '/portrait-hero.jpg',
-  location: 'Somewhere in the mountains',
-  role: 'Designer & Developer',
+  cutout: '/portrait-cutout.webp',
+  role: 'who build spaces',
   email: 'hello@datawithsachin.com',
   phone: '+91 8004466229',
   intro: true,
@@ -28,7 +28,7 @@ export const args = {
 export const argTypes = {
   name: { control: 'text' },
   photo: { control: 'text' },
-  location: { control: 'text' },
+  cutout: { control: 'text' },
   role: { control: 'text' },
   email: { control: 'text' },
   phone: { control: 'text' },
@@ -38,12 +38,12 @@ export const argTypes = {
 type Props = Partial<typeof args>
 
 export default function Home(props: Props) {
-  const { name, photo, location, role, email, phone, intro } = { ...args, ...props }
+  const { name, photo, cutout, role, email, phone, intro } = { ...args, ...props }
   const firstName = name.split(' ')[0]
 
   return (
     <div className="bg-paper font-sans text-ink">
-      <Preloader key={String(intro)} enabled={intro && !fromDentalAd()} />
+      <Preloader key={String(intro)} enabled={intro && !fromDentalAd() && !fromBookCall()} />
 
       {/* ── Hero ─────────────────────────────────────────── */}
       <section className="relative h-[720px] overflow-x-clip bg-hero text-paper md:h-[900px]">
@@ -51,6 +51,17 @@ export default function Home(props: Props) {
           src={photo}
           alt={name}
           className="absolute inset-0 h-full w-full object-cover object-[50%_25%]"
+        />
+        {/* White lines build a building behind the portrait, then the cut-out sits on top */}
+        <BuildingLines
+          delay={intro && !fromDentalAd() && !fromBookCall() ? 2.4 : 0.3}
+          className="absolute inset-0 h-full w-full"
+        />
+        <img
+          src={cutout}
+          alt=""
+          aria-hidden
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_25%]"
         />
 
         <header className="relative z-30 flex items-center justify-between gap-4 px-6 pt-6 text-[15px] font-medium sm:px-10 sm:pt-8">
@@ -68,13 +79,17 @@ export default function Home(props: Props) {
           </nav>
         </header>
 
-        {/* Location tab */}
-        <LocationTab location={location} role={role} />
+        {/* Role on smaller screens (wide screens show it on the right) */}
+        <div className="absolute left-0 top-[58%] z-20 pl-6 md:top-[44%] md:pl-8 lg:hidden">
+          <ArrowDownRight className="mb-2 h-5 w-5 md:mb-3 md:h-6 md:w-6" strokeWidth={1.5} />
+          <p className="text-lg leading-tight md:text-[1.5rem]">Websites for people</p>
+          <p className="text-lg leading-tight md:text-[1.5rem]">{role}</p>
+        </div>
 
-        {/* Role on wide screens (smaller screens show it under the location pill) */}
+        {/* Role on wide screens (smaller screens show it on the left) */}
         <div className="absolute right-[4%] top-[40%] z-10 hidden lg:block 2xl:right-[8%]">
           <ArrowDownRight className="mb-6 h-6 w-6 xl:mb-10" strokeWidth={1.5} />
-          <p className="leading-tight lg:text-[2rem] xl:text-[2.6rem]">Freelance</p>
+          <p className="leading-tight lg:text-[2rem] xl:text-[2.6rem]">Websites for people</p>
           <p className="leading-tight lg:text-[2rem] xl:text-[2.6rem]">{role}</p>
         </div>
 
@@ -93,13 +108,19 @@ export default function Home(props: Props) {
       {/* ── About ────────────────────────────────────────── */}
       <section id="about" className="relative mx-auto max-w-[1180px] px-6 pb-24 pt-20 sm:px-10 md:pb-36 md:pt-36">
         <div className="grid gap-10 md:grid-cols-[1.7fr_1fr] md:gap-20">
-          <h2 className="text-[1.75rem] leading-[1.35] tracking-[-0.01em] sm:text-[2.3rem]">
-            Helping brands to stand out in the digital era. Together we will set the new status quo. No nonsense, always on the cutting edge.
-          </h2>
+          <ScrollRevealText
+            text="I help architecture & interior design studios worldwide attract high-value projects through premium website design that builds trust and converts visitors"
+            className="text-[1.6rem] font-medium uppercase leading-[1.2] tracking-[-0.01em] text-ink sm:text-[2.3rem]"
+          />
           <div>
             <p className="text-[17px] leading-relaxed text-ink/80">
-              The combination of my passion for design, code &amp; interaction positions me in a unique place in the web design world.
+              Your projects are visual. Your website should show them the way they deserve, and turn visitors into enquiries.
             </p>
+            <ul className="mt-8 flex flex-wrap gap-2 text-[14px]">
+              {['Architecture', 'Interior design', 'Home design', 'Real estate projects'].map((niche) => (
+                <li key={niche} className="rounded-full border border-ink/20 px-4 py-2">{niche}</li>
+              ))}
+            </ul>
           </div>
         </div>
         <a
@@ -113,133 +134,11 @@ export default function Home(props: Props) {
       {/* ── Recent work ──────────────────────────────────── */}
       <WorkList />
 
-      {/* ── Website templates ───────────────────────────── */}
-      <Templates />
-
-      {/* ── Dental websites ──────────────────────────────── */}
-      <DentalSites />
-
       {/* ── Sliding images ───────────────────────────────── */}
       <SlidingRows />
 
       {/* ── Footer ───────────────────────────────────────── */}
       <Footer name={name} photo={photo} email={email} phone={phone} />
-    </div>
-  )
-}
-
-/* Clickable location pill that opens a "working remotely" card */
-const OFFICES = [
-  'a cabin above the clouds',
-  'a café at the end of a hill road',
-  'a village with surprisingly good Wi-Fi',
-  'a balcony facing the snow peaks',
-]
-
-function LocationTab({ location, role }: { location: string; role: string }) {
-  const [open, setOpen] = useState(false)
-  const [office, setOffice] = useState(0)
-  const wrapRef = useRef<HTMLDivElement>(null)
-  const reduce = useReducedMotion()
-
-  useEffect(() => {
-    if (!open) return
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
-    const onDown = (e: MouseEvent) => {
-      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) setOpen(false)
-    }
-    const id = reduce ? undefined : setInterval(() => setOffice((o) => (o + 1) % OFFICES.length), 2200)
-    document.addEventListener('keydown', onKey)
-    document.addEventListener('mousedown', onDown)
-    return () => {
-      document.removeEventListener('keydown', onKey)
-      document.removeEventListener('mousedown', onDown)
-      if (id) clearInterval(id)
-    }
-  }, [open, reduce])
-
-  return (
-    <div className="absolute left-0 top-[58%] z-20 md:top-[44%]">
-    <div ref={wrapRef} className="relative">
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        aria-controls="remote-card"
-        className="group flex items-center gap-4 rounded-r-full bg-ink py-2 pl-6 pr-2 text-left md:gap-8 md:py-3 md:pl-8 md:pr-3"
-      >
-        <p className="max-w-[7rem] text-[14px] leading-snug md:max-w-[7.5rem] md:text-[17px]">{location}</p>
-        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-hero transition-colors duration-200 ease-out-strong group-hover:bg-accent md:h-[84px] md:w-[84px]">
-          {open ? (
-            <X className="h-5 w-5 md:h-8 md:w-8" strokeWidth={1.25} />
-          ) : (
-            <MountainSnow className="h-5 w-5 transition-transform duration-300 ease-out-strong group-hover:-translate-y-0.5 md:h-9 md:w-9" strokeWidth={1.25} />
-          )}
-        </span>
-      </button>
-
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            id="remote-card"
-            role="dialog"
-            aria-label="Working remotely"
-            className="absolute left-4 top-full mt-3 w-[calc(100vw-2rem)] max-w-[360px] rounded-3xl bg-paper p-6 text-ink shadow-2xl md:left-6 md:p-7"
-            initial={{ opacity: 0, y: -8, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.97 }}
-            transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
-          >
-            <p className="text-xs uppercase tracking-[0.14em] text-muted">Remote, by choice</p>
-            <h3 className="mt-3 text-[1.6rem] leading-tight tracking-[-0.01em]">
-              I don’t have an office. I have a view.
-            </h3>
-            <p className="mt-3 text-[15px] leading-relaxed text-ink/75">
-              I work fully remote from small towns and hill stations, wherever the mountains are close and the Wi-Fi holds up.
-            </p>
-
-            <div className="mt-5 rounded-2xl bg-ink/[0.05] px-4 py-3">
-              <p className="text-xs text-muted">Today’s office</p>
-              <div className="relative h-6 overflow-hidden">
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.p
-                    key={office}
-                    className="text-[15px]"
-                    initial={{ y: 14, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    exit={{ y: -14, opacity: 0 }}
-                    transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
-                  >
-                    {OFFICES[office]}
-                  </motion.p>
-                </AnimatePresence>
-              </div>
-            </div>
-
-            <ul className="mt-5 space-y-2.5 text-[15px]">
-              <li className="flex items-center gap-3"><Laptop className="h-4 w-4 text-accent" strokeWidth={1.5} /> Fully remote, async-friendly</li>
-              <li className="flex items-center gap-3"><Wifi className="h-4 w-4 text-accent" strokeWidth={1.5} /> Calls across time zones</li>
-              <li className="flex items-center gap-3"><MountainSnow className="h-4 w-4 text-accent" strokeWidth={1.5} /> Clear head, focused work</li>
-            </ul>
-
-            <a
-              href="#contact"
-              onClick={() => setOpen(false)}
-              className="mt-6 inline-flex rounded-full bg-ink px-6 py-3 text-[14px] text-paper transition-colors duration-200 ease-out-strong hover:bg-accent"
-            >
-              Work with me from anywhere
-            </a>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-
-      {/* Role, shown under the pill on smaller screens so it stays off the face */}
-      <div className="mt-4 pl-6 md:mt-5 md:pl-8 lg:hidden">
-        <ArrowDownRight className="mb-2 h-5 w-5 md:mb-3 md:h-6 md:w-6" strokeWidth={1.5} />
-        <p className="text-lg leading-tight md:text-[1.5rem]">Freelance</p>
-        <p className="text-lg leading-tight md:text-[1.5rem]">{role}</p>
-      </div>
     </div>
   )
 }
@@ -312,14 +211,6 @@ function WorkList() {
         </AnimatePresence>
       </div>
 
-      <div className="mt-16 flex justify-center">
-        <a
-          href="#work"
-          className="rounded-full border border-ink/25 px-12 py-6 text-[15px] transition-colors duration-200 ease-out-strong hover:border-accent hover:bg-accent hover:text-paper"
-        >
-          More work <sup className="ml-0.5">8</sup>
-        </a>
-      </div>
     </section>
   )
 }
@@ -369,7 +260,7 @@ function Footer({ name, photo, email, phone }: { name: string; photo: string; em
   }, [])
   // Ad visitors see the site first, then the form opens
   useEffect(() => {
-    if (!fromDentalAd()) return
+    if (!fromDentalAd() && !fromBookCall()) return
     const id = setTimeout(() => setFormOpen(true), 1800)
     return () => clearTimeout(id)
   }, [])
@@ -431,37 +322,36 @@ function formatTime() {
   }).toUpperCase()
 }
 
+// Portfolio: development studies of award-winning architecture & real estate sites.
+// Design credit stays with the original studio on every card and on each site.
 const PROJECTS: { title: string; service: string; color: string; image: string; url?: string }[] = [
   {
-    title: 'Dr. Divya Mishra',
-    service: 'Website Development',
-    color: '#33222a',
-    image: '/work/dr-divya-mishra.jpg',
-    url: 'https://drdivyamishra.com',
+    title: 'Draftline',
+    service: 'Design by Bearplus · Developed by Sachin',
+    color: '#e9e6df',
+    image: '/work/draftline.jpg',
+    url: 'https://draftline-by-sachin.vercel.app',
   },
   {
-    title: 'TWICE',
-    service: 'Interaction & Development',
-    color: '#d8d2c9',
-    image: 'https://cdn.magicpatterns.com/patterns/generated-images/8b0a7fa2-2682-4be7-a79e-efad5c719d9a.jpg',
+    title: 'Canopy Residences',
+    service: 'Design by Square43 · Developed by Sachin',
+    color: '#24392f',
+    image: '/work/canopy.jpg',
+    url: 'https://canopy-residences-by-sachin.vercel.app',
   },
   {
-    title: 'The Damai',
-    service: 'Design & Development',
-    color: '#2f4136',
-    image: 'https://cdn.magicpatterns.com/patterns/generated-images/f1cda727-c837-4951-ba2c-5a4e0fb1b09e.jpg',
+    title: "The Editor's House",
+    service: 'Original design: journalist-house.com · Developed by Sachin',
+    color: '#ead9d2',
+    image: '/work/editors-house.jpg',
+    url: 'https://editors-house-by-sachin.vercel.app',
   },
   {
-    title: 'FABRIC™',
-    service: 'Design & Development',
-    color: '#c9c9c7',
-    image: 'https://cdn.magicpatterns.com/patterns/generated-images/c39f0e56-bdcd-44c7-9ec4-7bd42da8f13d.jpg',
-  },
-  {
-    title: 'Aanstekelijk',
-    service: 'Design & Development',
-    color: '#e5874c',
-    image: 'https://cdn.magicpatterns.com/patterns/generated-images/ff32a826-88f9-458b-a7ed-4a8aa6c267e0.jpg',
+    title: 'Meridian Residences',
+    service: 'Original design: azimuteresidencial.com.br · Developed by Sachin',
+    color: '#1d2430',
+    image: '/work/meridian.jpg',
+    url: 'https://meridian-residences-by-sachin.vercel.app',
   },
 ]
 
