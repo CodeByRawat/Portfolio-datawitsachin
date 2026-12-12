@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amazon Affiliate for Claude: find products, get your affiliate links | Data with Sachin</title>
+<meta name="description" content="An add-on for Claude Desktop. Ask Claude to search Amazon, check ratings and hand back links with your own Amazon Associates tracking ID. One-click install, $5.">
+<link rel="canonical" href="https://datawithsachin.com/amazon-affiliate-mcp/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://datawithsachin.com/amazon-affiliate-mcp/">
+<meta property="og:title" content="Amazon Affiliate for Claude">
+<meta property="og:description" content="Ask Claude for Amazon products. Get your own affiliate links back. One-click install, $5.">
+<meta property="og:image" content="https://datawithsachin.com/amazon-affiliate-mcp/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --ink:#1c1d20;--ink-soft:#141517;--muted:#5f6268;--paper:#fff;--line:#e4e6eb;
+  --accent:#455ce9;--accent-strong:#334bd3;--accent-50:#f3f5fe;--accent-100:#e3e8fd;--accent-900:#1d2a78;
+  --ok:#17744a;--ok-bg:#e8f6ee;--warn:#7a4f00;--warn-bg:#fff5dc;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s6:24px;--s8:32px;--s12:48px;--s16:64px;--s24:96px;
+  --t-sm:14px;--t-base:16px;--t-lg:20px;--t-xl:32px;
+  --shadow-card:0 1px 2px rgb(20 21 23/.04),0 6px 24px rgb(20 21 23/.07);
+  --shadow-pop:0 12px 40px rgb(20 21 23/.14);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:var(--t-base)/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--accent-strong)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.w{max-width:1120px;margin:0 auto;padding:0 var(--s6)}
+h1,h2,h3{line-height:1.15;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(36px,5.2vw,56px);font-weight:700}
+h2{font-size:var(--t-xl);font-weight:700}
+h3{font-size:var(--t-lg);font-weight:650;letter-spacing:-.015em}
+p{text-wrap:pretty}
+.muted{color:var(--muted)}
+.eyebrow{font-size:var(--t-sm);font-weight:600;color:var(--accent-strong);letter-spacing:.02em}
+
+/* buttons: padding 1:2, every state */
+.btn{display:inline-flex;align-items:center;gap:var(--s2);font:inherit;font-weight:600;text-decoration:none;border-radius:10px;padding:var(--s3) var(--s6);border:1.5px solid transparent;cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-strong)}
+.btn-primary:active{transform:translateY(1px);background:var(--accent-900)}
+.btn-ghost{color:var(--ink);border-color:var(--line);background:#fff}
+.btn-ghost:hover{border-color:var(--ink);background:var(--accent-50)}
+.btn-ghost:active{transform:translateY(1px)}
+.btn-lg{font-size:var(--t-lg);padding:var(--s4) var(--s8)}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;padding:var(--s4) 0}
+.brand{font-weight:700;color:var(--ink);text-decoration:none}
+.top .btn{padding:var(--s2) var(--s4);font-size:var(--t-sm)}
+
+/* hero */
+.hero{padding-top:var(--s12);padding-bottom:var(--s16);display:grid;gap:var(--s12);align-items:center}
+.hero p.lead{font-size:var(--t-lg);color:var(--muted);margin:var(--s4) 0 var(--s8);max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center}
+.price-note{font-size:var(--t-sm);color:var(--muted);margin-top:var(--s3)}
+@media(min-width:920px){.hero{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);padding-top:var(--s16);padding-bottom:var(--s24)}}
+
+/* drawn windows */
+.win{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-card);overflow:hidden}
+.win-bar{display:flex;align-items:center;gap:6px;height:36px;padding:0 var(--s3);border-bottom:1px solid var(--line);background:#fafafb}
+.win-bar i{width:10px;height:10px;border-radius:50%;background:#d9dbe0}
+.win-bar span{margin-left:var(--s2);font-size:var(--t-sm);color:var(--muted)}
+.win-body{padding:var(--s6)}
+.bubble{background:var(--accent-50);border-radius:14px 14px 4px 14px;padding:var(--s3) var(--s4);margin-left:auto;max-width:86%;width:fit-content}
+.reply{margin-top:var(--s4);font-size:var(--t-sm);line-height:1.6}
+.reply ol{padding:0;list-style:none;display:grid;gap:var(--s3);margin:var(--s3) 0}
+.reply li{border:1px solid var(--line);border-radius:10px;padding:var(--s3) var(--s4)}
+.reply b{display:block;font-size:var(--t-base)}
+.reply .meta{color:var(--muted)}
+.reply .link{color:var(--accent-strong);word-break:break-all}
+.cap{font-size:var(--t-sm);color:var(--muted);margin-top:var(--s3)}
+.mono{font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;background:#f7f8fa;border:1px solid var(--line);border-radius:10px;padding:var(--s4);margin-top:var(--s4);overflow-wrap:anywhere}
+.mono .ok{color:var(--ok);font-weight:600}
+
+section{padding:var(--s16) 0}
+.band{background:var(--accent-50);border-block:1px solid var(--accent-100)}
+.sec-head{max-width:40em;margin-bottom:var(--s8)}
+.sec-head p{margin-top:var(--s3);color:var(--muted);font-size:var(--t-lg)}
+
+/* ask cards */
+.asks{display:grid;gap:var(--s4)}
+.ask{background:#fff;border:1px solid var(--line);border-radius:12px;padding:var(--s4) var(--s6);font-size:var(--t-lg);line-height:1.4}
+.ask small{display:block;font-size:var(--t-sm);color:var(--muted);margin-top:var(--s2)}
+@media(min-width:720px){.asks{grid-template-columns:1fr 1fr}}
+
+/* steps */
+.step{display:grid;gap:var(--s8);align-items:center;padding:var(--s12) 0;border-top:1px solid var(--line)}
+.step:first-of-type{border-top:0;padding-top:0}
+.num{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:var(--t-sm);margin-bottom:var(--s3)}
+.step p{margin-top:var(--s3);color:var(--muted)}
+.step ul{margin:var(--s3) 0 0;padding-left:20px;color:var(--muted)}
+.step li{margin-top:var(--s2)}
+.step li b,.step p b{color:var(--ink)}
+@media(min-width:920px){.step{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s16)}}
+.shot{border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-card);overflow:hidden}
+
+/* drawn UI bits */
+.filecard,.keycard{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);border:1px solid var(--line);border-radius:10px;padding:var(--s3) var(--s4)}
+.keycard{margin-top:var(--s3);border-color:var(--accent);background:var(--accent-50)}
+.filecard b,.keycard b{display:block;overflow-wrap:anywhere}
+.keycard b{font:600 14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.filecard small,.keycard small{color:var(--muted);font-size:var(--t-sm)}
+.chip{flex:none;font-size:var(--t-sm);font-weight:600;border:1px solid var(--line);border-radius:8px;padding:var(--s2) var(--s3);background:#fff}
+.chip.solid{background:var(--ink);color:#fff;border-color:var(--ink)}
+.field{margin-top:var(--s4)}
+.field:first-child{margin-top:0}
+.field label{display:block;font-size:var(--t-sm);font-weight:600}
+.field label span{font-weight:400;color:var(--muted)}
+.field div{margin-top:var(--s1);border:1px solid var(--line);border-radius:8px;padding:var(--s2) var(--s3);font-size:var(--t-sm);min-height:38px;background:#fff}
+.field div.empty{color:#9a9da3}
+.field.req div{border-color:var(--accent)}
+.install-row{display:flex;gap:var(--s4);align-items:flex-start}
+.appicon{flex:none;width:48px;height:48px;border-radius:12px;background:var(--ink);display:grid;place-items:center}
+
+/* copy phrase */
+.say{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3);margin-top:var(--s4);background:var(--accent-50);border:1px solid var(--accent-100);border-radius:10px;padding:var(--s3) var(--s4)}
+.say q{font-weight:600;quotes:none}
+.copy{position:relative;font:inherit;font-size:var(--t-sm);font-weight:600;color:var(--accent-strong);background:#fff;border:1px solid var(--accent-100);border-radius:8px;padding:var(--s2) var(--s4);min-height:40px;cursor:pointer;transition:background .15s,border-color .15s}
+.copy:hover{border-color:var(--accent)}
+.copy:active{background:var(--accent-100)}
+.copy[data-done]{color:var(--ok);border-color:var(--ok);background:var(--ok-bg)}
+
+/* two-column facts */
+.cols{display:grid;gap:var(--s8)}
+@media(min-width:820px){.cols{grid-template-columns:1fr 1fr;gap:var(--s12)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:var(--s6)}
+.card h3{margin-bottom:var(--s3)}
+.card ul,.card ol{padding-left:20px;display:grid;gap:var(--s2);color:var(--muted)}
+.card li b{color:var(--ink)}
+.note{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:var(--s3) var(--s4);font-size:var(--t-sm);margin-top:var(--s4)}
+
+/* fixes */
+.fix{display:grid;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.fix div{display:grid;gap:var(--s1);padding:var(--s4) var(--s6);border-top:1px solid var(--line)}
+.fix div:first-child{border-top:0}
+.fix dt{font-weight:600}
+.fix dd{margin:0;color:var(--muted)}
+@media(min-width:820px){.fix div{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:var(--s8)}}
+
+.final{text-align:center}
+.final p{color:var(--muted);font-size:var(--t-lg);margin:var(--s3) auto var(--s8);max-width:32em}
+footer{border-top:1px solid var(--line);padding:var(--s8) 0 var(--s12);font-size:var(--t-sm);color:var(--muted)}
+footer .w{display:grid;gap:var(--s3)}
+footer nav{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s6)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.copy{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="w">
+  <div class="top">
+    <a class="brand" href="/">Data with Sachin</a>
+    <a class="btn btn-primary" href="https://sachinrawat68.gumroad.com/l/blfwy">Buy for $5</a>
+  </div>
+</header>
+
+<main>
+<div class="w hero">
+  <div>
+    <p class="eyebrow">Add-on for Claude Desktop</p>
+    <h1>Ask Claude for Amazon products. Get your affiliate links back.</h1>
+    <p class="lead">Claude searches Amazon, checks how well each product is rated and hands you links that carry your own Amazon Associates tracking ID. No copying, no tabs.</p>
+    <div class="cta">
+      <a class="btn btn-primary btn-lg" href="https://sachinrawat68.gumroad.com/l/blfwy">Buy for $5 on Gumroad</a>
+      <a class="btn btn-ghost btn-lg" href="#setup">How to set it up</a>
+    </div>
+    <p class="price-note">One payment. One-click install. Works in 22 Amazon countries.</p>
+  </div>
+
+  <div>
+    <div class="win" role="img" aria-label="Example chat: a request for air fryers under 5,000 rupees, answered with three products, each with a price, a rating and an affiliate link.">
+      <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>Claude</span></div>
+      <div class="win-body" aria-hidden="true">
+        <div class="bubble">Find 3 air fryers under ₹5,000 rated 4 stars or more and give me my affiliate links.</div>
+        <div class="reply">
+          Here are three on amazon.in, all rated 4 stars or more:
+          <ol>
+            <li><b>4.2 L digital air fryer</b><span class="meta">₹4,299 (was ₹7,995, 46% off) · In stock</span><br><span class="link">amazon.in/dp/B0XXXXXXX1?tag=mystore-21</span></li>
+            <li><b>4.5 L air fryer with window</b><span class="meta">₹4,790 (was ₹8,990, 47% off) · In stock</span><br><span class="link">amazon.in/dp/B0XXXXXXX2?tag=mystore-21</span></li>
+            <li><b>3.5 L compact air fryer</b><span class="meta">₹3,499 (was ₹5,999, 42% off) · In stock</span><br><span class="link">amazon.in/dp/B0XXXXXXX3?tag=mystore-21</span></li>
+          </ol>
+          As an Amazon Associate I earn from qualifying purchases.
+        </div>
+      </div>
+    </div>
+    <p class="cap">Example of a reply. The products and prices shown here are placeholders.</p>
+  </div>
+</div>
+
+<section class="band">
+  <div class="w">
+    <div class="sec-head">
+      <h2>What you can ask</h2>
+      <p>Type it the way you would say it. Claude picks the right tool.</p>
+    </div>
+    <div class="asks">
+      <div class="ask">“Find 5 wireless earbuds under $50, at least 4 stars, with my links.”<small>Search with filters for rating, price, discount, Prime and brand</small></div>
+      <div class="ask">“Compare these three products. Which is the best value?”<small>Price, discount, stock, seller and key features for up to 10 products</small></div>
+      <div class="ask">“Turn this Amazon link into my affiliate link.”<small>Works on product links, amzn.to short links and search or category pages. Removes anyone else’s tag first</small></div>
+      <div class="ask">“Write a ‘best budget air fryers’ post with five products and my links.”<small>Claude writes the post and is told to add the disclosure line Amazon requires</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="setup">
+  <div class="w">
+    <div class="sec-head">
+      <h2>Set it up in four steps</h2>
+      <p>About two minutes. No terminal and no config files.</p>
+    </div>
+
+    <div class="step">
+      <div>
+        <span class="num">1</span>
+        <h3>Buy it and download the file</h3>
+        <p>After you pay on Gumroad, the download page shows two things you need: the <b>install file</b> and your <b>licence key</b>. Gumroad also emails you a link back to that page.</p>
+        <p><a class="btn btn-primary" href="https://sachinrawat68.gumroad.com/l/blfwy">Buy for $5 on Gumroad</a></p>
+      </div>
+      <div>
+        <img class="shot" src="/amazon-affiliate-mcp/gumroad-listing.png" width="1140" height="936" alt="The Amazon Affiliate for Claude page on Gumroad, with the price and the buy button." loading="lazy">
+        <div class="win" style="margin-top:16px" role="img" aria-label="What the download page gives you: the file amazon-affiliate-mcp with a Download button, and a licence key with a Copy button.">
+          <div class="win-body" aria-hidden="true">
+            <div class="filecard"><div><b>amazon-affiliate-mcp</b><small>MCPB file</small></div><span class="chip solid">Download</span></div>
+            <div class="keycard"><div><b>XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX</b><small>Licence key</small></div><span class="chip">Copy</span></div>
+          </div>
+        </div>
+        <p class="cap">Top: the Gumroad page. Below: what your download page gives you.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div>
+        <span class="num">2</span>
+        <h3>Double-click the file</h3>
+        <p>Open <b>amazon-affiliate-mcp.mcpb</b> from your Downloads folder. Claude Desktop opens an install window. Click <b>Install</b>.</p>
+        <p>You need the Claude Desktop app for Mac or Windows. It does not install into Claude in a web browser or on a phone.</p>
+      </div>
+      <div>
+        <div class="win" role="img" aria-label="Drawing of the install window: the add-on's name and description, with an Install button.">
+          <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>Install extension</span></div>
+          <div class="win-body" aria-hidden="true">
+            <div class="install-row">
+              <div class="appicon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg></div>
+              <div style="flex:1;min-width:0">
+                <b>Amazon Affiliate for Claude</b>
+                <p class="muted" style="font-size:14px;margin-top:4px">Search Amazon, check ratings and get your own affiliate links, inside Claude.</p>
+                <p class="muted" style="font-size:14px;margin-top:8px">5 tools · by Sachin Rawat</p>
+              </div>
+              <span class="chip solid">Install</span>
+            </div>
+          </div>
+        </div>
+        <p class="cap">Drawing of the step. Your window may look a little different.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div>
+        <span class="num">3</span>
+        <h3>Fill in three boxes</h3>
+        <p>Claude Desktop shows a short form. Three boxes are required:</p>
+        <ul>
+          <li><b>Licence key</b>: paste the key from your Gumroad download page.</li>
+          <li><b>Amazon tracking ID</b>: for example <b>mystore-21</b>. It is at the top right of Amazon Associates Central.</li>
+          <li><b>Amazon country</b>: the Amazon site that tracking ID belongs to, for example <b>amazon.in</b> or <b>amazon.com</b>.</li>
+        </ul>
+        <p>Leave the other boxes empty for now, then save.</p>
+      </div>
+      <div>
+        <div class="win" role="img" aria-label="Drawing of the settings form with the three required boxes filled in: Licence key, Amazon tracking ID and Amazon country. The optional boxes are empty.">
+          <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>Amazon Affiliate for Claude · Settings</span></div>
+          <div class="win-body" aria-hidden="true">
+            <div class="field req"><label>Licence key</label><div>••••••••-••••••••-••••••••-••••••••</div></div>
+            <div class="field req"><label>Amazon tracking ID</label><div>mystore-21</div></div>
+            <div class="field req"><label>Amazon country</label><div>amazon.in</div></div>
+            <div class="field"><label>Creators API credential ID <span>(optional)</span></label><div class="empty">Leave empty for now</div></div>
+            <p class="cap">3 more optional boxes: API secret, credential version, tracking IDs for other countries.</p>
+          </div>
+        </div>
+        <p class="cap">Drawing of the step, with the same box names you will see.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div>
+        <span class="num">4</span>
+        <h3>Ask Claude to check it</h3>
+        <p>Start a new chat and say:</p>
+        <div class="say"><q id="phrase">Check my Amazon affiliate setup.</q><button class="copy" type="button" data-copy="phrase" aria-live="polite">Copy</button></div>
+        <p>Claude reports what is working and tells you in plain words how to fix anything that is not. When the licence shows as valid, you can start asking for links.</p>
+      </div>
+      <div>
+        <div class="win" role="img" aria-label="Example chat: the setup check reports the marketplace, the tracking tag, a valid licence and that link-only mode is ready.">
+          <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>Claude</span></div>
+          <div class="win-body" aria-hidden="true">
+            <div class="bubble">Check my Amazon affiliate setup.</div>
+<div class="mono">Amazon Affiliate for Claude 1.0.0
+
+Default marketplace: amazon.in (India)
+Tracking tags: IN: mystore-21
+Amazon API credentials: not set
+Licence: <span class="ok">valid</span>
+
+Link-only mode: get_affiliate_link works for any product or Amazon page.</div>
+          </div>
+        </div>
+        <p class="cap">What the check reports when the three boxes are filled in.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="w">
+    <div class="sec-head">
+      <h2>Two ways it works</h2>
+      <p>Which one you get depends on your Amazon Associates account, not on this add-on.</p>
+    </div>
+    <div class="cols">
+      <div class="card">
+        <h3>Link-only mode</h3>
+        <p class="muted" style="margin-bottom:12px">Works for every Associate, from day one.</p>
+        <ul>
+          <li>You find the product, or paste any Amazon link</li>
+          <li>Claude returns it as <b>your affiliate link</b></li>
+          <li>Someone else’s tracking tag is removed first</li>
+          <li>Works on short links, search pages and category pages too</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Full mode: search, prices, ratings</h3>
+        <p class="muted" style="margin-bottom:12px">Needs Amazon’s Creators API credentials.</p>
+        <ol>
+          <li>Sign in to Amazon Associates Central</li>
+          <li>Open <b>Tools</b>, then <b>Creators API</b></li>
+          <li>Choose <b>Create Application</b> and add a credential</li>
+          <li>Copy the <b>Credential ID</b>, <b>Secret</b> and <b>Version</b> into the add-on’s settings</li>
+        </ol>
+        <p class="note">Amazon only gives these credentials to Associates with 10 qualifying sales in the last 30 days.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <div class="sec-head">
+      <h2>Before you buy</h2>
+      <p>So there are no surprises.</p>
+    </div>
+    <div class="cols">
+      <div class="card">
+        <h3>You need</h3>
+        <ul>
+          <li>An <b>Amazon Associates account</b> and its tracking ID</li>
+          <li>The <b>Claude Desktop app</b> on Mac or Windows, or Claude Code</li>
+          <li>An internet connection the first time, to confirm your licence key</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What it cannot do</h3>
+        <ul>
+          <li><b>It cannot read what buyers wrote.</b> Amazon’s API does not provide review text. You get a link to the reviews page instead</li>
+          <li><b>Star ratings may be missing.</b> Amazon shares them with some accounts only. The “4 stars or more” filter still works, because Amazon applies it</li>
+          <li>It does not shorten links or track clicks</li>
+        </ul>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:24px;max-width:46em">It uses Amazon’s official Creators API and nothing is scraped, so your Associates account stays inside Amazon’s rules. One licence key works on up to 5 of your own computers.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="w">
+    <div class="sec-head">
+      <h2>If something goes wrong</h2>
+      <p>Say “Check my Amazon affiliate setup” first. These are the usual causes.</p>
+    </div>
+    <dl class="fix">
+      <div><dt>Needs a licence key, or key not recognised</dt><dd>Paste the whole key from your Gumroad download page into the Licence key box.</dd></div>
+      <div><dt>Could not check the licence key</dt><dd>The first check needs an internet connection. After that it works offline for up to 30 days.</dd></div>
+      <div><dt>Licence key already in use on 5 computers</dt><dd>One purchase covers 5 of your own computers. If you replaced a computer and ran out, email me.</dd></div>
+      <div><dt>Not eligible for the product API yet</dt><dd>Amazon needs 10 qualifying sales in the last 30 days. Link-only mode keeps working.</dd></div>
+      <div><dt>Amazon would not sign in with these API credentials</dt><dd>The ID or secret was not copied in full, or the version does not match. Check all three in Associates Central.</dd></div>
+      <div><dt>No tracking tag is set for another country</dt><dd>A tracking ID only earns in the country it was made for. Add the other country under “Tracking IDs for other countries”, like US:mystore-20.</dd></div>
+    </dl>
+    <p class="muted" style="margin-top:24px">Still stuck? Email <a href="mailto:hello@datawithsachin.com">hello@datawithsachin.com</a>.</p>
+  </div>
+</section>
+
+<section class="final">
+  <div class="w">
+    <h2>Find the product. Get your link. Keep writing.</h2>
+    <p>One payment of $5. Install it once and ask Claude whenever you need a link.</p>
+    <a class="btn btn-primary btn-lg" href="https://sachinrawat68.gumroad.com/l/blfwy">Buy for $5 on Gumroad</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="w">
+    <p>Made by Sachin Rawat. Not made, endorsed or supported by Amazon or Anthropic. Amazon and Claude are trademarks of their owners.</p>
+    <p>You are responsible for following the Amazon Associates Program Operating Agreement, including the affiliate disclosure Amazon requires.</p>
+    <nav><a href="/">datawithsachin.com</a><a href="mailto:hello@datawithsachin.com">hello@datawithsachin.com</a><a href="/privacy/">Privacy notice</a></nav>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.copy').forEach(function (b) {
+  var timer;
+  function show(label, ok) {
+    b.textContent = label;
+    if (ok) b.setAttribute('data-done', ''); else b.removeAttribute('data-done');
+    clearTimeout(timer);
+    timer = setTimeout(function () { b.textContent = 'Copy'; b.removeAttribute('data-done'); }, ok ? 1800 : 4000);
+  }
+  function selectPhrase(el) {
+    var range = document.createRange();
+    range.selectNodeContents(el);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+  // Older browsers and pages without clipboard permission: copy the selected text instead.
+  function fallback(el) {
+    selectPhrase(el);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    if (ok) { window.getSelection().removeAllRanges(); show('Copied', true); }
+    else show('Selected. Now press copy', false);
+  }
+  b.addEventListener('click', function () {
+    var el = document.getElementById(b.dataset.copy);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(el.textContent).then(function () { show('Copied', true); }, function () { fallback(el); });
+    } else fallback(el);
+  });
+});
+</script>
+</body>
+</html>
