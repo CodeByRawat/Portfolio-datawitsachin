@@ -4,6 +4,39 @@
   "outputDirectory": "dist",
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "peakward.datawithsachin.com"
+        }
+      ],
+      "destination": "/peakward/",
+      "permanent": false
+    },
+    {
+      "source": "/privacy",
+      "has": [
+        {
+          "type": "host",
+          "value": "peakward.datawithsachin.com"
+        }
+      ],
+      "destination": "/privacy.html",
+      "permanent": false
+    },
+    {
+      "source": "/support",
+      "has": [
+        {
+          "type": "host",
+          "value": "peakward.datawithsachin.com"
+        }
+      ],
+      "destination": "/support.html",
+      "permanent": false
+    },
+    {
       "source": "/blog/what-is-rpa",
       "destination": "/blog/what-is-robotic-process-automation/",
       "permanent": true
@@ -61,26 +94,6 @@
   ],
   "rewrites": [
     {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "peakward.datawithsachin.com"
-        }
-      ],
-      "destination": "/peakward/index.html"
-    },
-    {
-      "source": "/privacy",
-      "has": [
-        {
-          "type": "host",
-          "value": "peakward.datawithsachin.com"
-        }
-      ],
-      "destination": "/peakward/privacy.html"
-    },
-    {
       "source": "/privacy.html",
       "has": [
         {
@@ -89,16 +102,6 @@
         }
       ],
       "destination": "/peakward/privacy.html"
-    },
-    {
-      "source": "/support",
-      "has": [
-        {
-          "type": "host",
-          "value": "peakward.datawithsachin.com"
-        }
-      ],
-      "destination": "/peakward/support.html"
     },
     {
       "source": "/support.html",
