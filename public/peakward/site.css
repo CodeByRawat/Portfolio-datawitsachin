@@ -56,7 +56,8 @@ section{padding:88px 0}
 .media{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 24px 60px rgba(0,0,0,.45)}
 .media img{width:100%;aspect-ratio:1600/736;object-fit:cover}
 .media.two{display:grid;grid-template-columns:1fr 1fr;gap:2px}
-.media.two img{aspect-ratio:1/1}
+.media.two{grid-template-columns:1fr;}
+.media.two img{aspect-ratio:1600/736}
 .num{font:800 15px/1 "Avenir Next Condensed",system-ui,sans-serif;letter-spacing:.2em;color:var(--amber);display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .num::after{content:"";height:1px;width:48px;background:var(--amber);opacity:.5}
 .row h3{font-size:clamp(26px,3vw,36px);text-transform:uppercase}
@@ -71,6 +72,7 @@ section{padding:88px 0}
 .band .wrap{position:relative;z-index:1}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .tile{background:rgba(16,25,36,.86);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.tile .pic{width:100%;border-radius:12px;border:1px solid var(--line);margin-bottom:20px}
 .tile h3{font-size:26px;text-transform:uppercase}
 .tile p{color:var(--muted);margin:12px 0 0}
 .mail{margin-top:20px;border-left:3px solid var(--amber);padding:4px 0 4px 16px;font-size:15px;color:#cdd7e1}
