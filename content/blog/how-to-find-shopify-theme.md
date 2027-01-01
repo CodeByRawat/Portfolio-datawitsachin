@@ -4,8 +4,6 @@ description: "What Shopify theme is that store using? Four ways to find out: a o
 date: 2026-12-31
 cluster: web
 order: 554
-hire: a Shopify store
-hirekind: web
 ---
 
 <p class="lede"><strong>To find out what Shopify theme a store is using</strong>, open the store, view the page source and search for <code>Shopify.theme</code>. The <strong><code>schema_name</code></strong> value next to it is the theme the store was built on. If you would rather not read code, a Chrome extension such as <a href="/undertheme/">Undertheme</a> does the same check in one click and adds the theme's maker, price and a link to buy it.</p>
