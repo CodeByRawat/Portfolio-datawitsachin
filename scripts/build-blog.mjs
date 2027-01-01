@@ -277,7 +277,7 @@ fs.mkdirSync(path.join(OUT, 'blog'), { recursive: true })
 fs.writeFileSync(path.join(OUT, 'blog', 'index.html'), indexPage)
 
 const today = new Date().toISOString().slice(0, 10)
-const urls = [{ loc: `${SITE}/`, lastmod: today }, { loc: `${SITE}/blog/`, lastmod: today }, { loc: `${SITE}/undertheme/`, lastmod: '2026-12-31' }, ...posts.map((p) => ({ loc: `${SITE}/blog/${p.slug}/`, lastmod: p.updated || p.date }))]
+const urls = [{ loc: `${SITE}/`, lastmod: today }, { loc: `${SITE}/blog/`, lastmod: today }, { loc: `${SITE}/undertheme/`, lastmod: '2026-12-31' }, { loc: `${SITE}/amazon-research-mcp/`, lastmod: '2027-01-01' }, { loc: `${SITE}/amazon-affiliate-mcp/`, lastmod: '2027-01-01' }, ...posts.map((p) => ({ loc: `${SITE}/blog/${p.slug}/`, lastmod: p.updated || p.date }))]
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u.loc}</loc><lastmod>${u.lastmod}</lastmod></url>`).join('\n')}\n</urlset>\n`)
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`)
 console.log(`Blog: built ${posts.length} posts (${posts.reduce((n, p) => n + p.words, 0)} words) + index, sitemap.xml, robots.txt`)

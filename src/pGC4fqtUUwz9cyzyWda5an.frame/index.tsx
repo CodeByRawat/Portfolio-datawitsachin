@@ -14,6 +14,7 @@ import { Preloader } from './components/Preloader'
 import { ContactModal, fromBookCall, fromDentalAd } from './components/ContactModal'
 import { BuildingLines } from './components/BuildingLines'
 import { ScrollRevealText } from './components/ScrollRevealText'
+import { ClaudeMcp } from './components/ClaudeMcp'
 
 export const args = {
   name: 'Sachin',
@@ -69,9 +70,9 @@ export default function Home(props: Props) {
             <span className="inline-block transition-transform duration-300 ease-out-strong group-hover:rotate-[360deg]">©</span>
             <span><span className="hidden sm:inline">Code by </span>{firstName}</span>
           </a>
-          <nav className="flex items-center gap-4 text-[14px] sm:gap-8 sm:text-[15px]">
-            {['Work', 'About', 'Blog', 'Contact'].map((item) => (
-              <a key={item} href={item === 'Blog' ? '/blog/' : `#${item.toLowerCase()}`} className="group relative flex flex-col items-center whitespace-nowrap">
+          <nav className="flex items-center gap-3 text-[13px] sm:gap-8 sm:text-[15px]">
+            {['Work', 'Claude MCP', 'About', 'Blog', 'Contact'].map((item) => (
+              <a key={item} href={item === 'Blog' ? '/blog/' : `#${item.toLowerCase().replace(' ', '-')}`} className={`group relative flex-col items-center whitespace-nowrap ${item === 'About' ? 'hidden sm:flex' : 'flex'}`}>
                 {item}
                 <span className="absolute -bottom-2.5 h-[5px] w-[5px] scale-0 rounded-full bg-paper transition-transform duration-200 ease-out-strong group-hover:scale-100" />
               </a>
@@ -134,6 +135,9 @@ export default function Home(props: Props) {
 
       {/* ── Recent work ──────────────────────────────────── */}
       <WorkList />
+
+      {/* ── Claude MCP add-ons ───────────────────────────── */}
+      <ClaudeMcp />
 
       {/* ── Sliding images ───────────────────────────────── */}
       <SlidingRows />

@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amazon Research for Claude: products and reviews, worst first | Data with Sachin</title>
+<meta name="description" content="An add-on for Claude Desktop on Mac. Ask Claude to search Amazon, read product metadata and find what buyers complain about most. One-click install, $5.">
+<link rel="canonical" href="https://datawithsachin.com/amazon-research-mcp/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://datawithsachin.com/amazon-research-mcp/">
+<meta property="og:title" content="Amazon Research for Claude">
+<meta property="og:description" content="Find what buyers hate before you build or sell it. One-click install, $5.">
+<meta property="og:image" content="https://datawithsachin.com/amazon-research-mcp/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --ink:#1c1d20;--ink-soft:#141517;--muted:#5f6268;--paper:#fff;--line:#e4e6eb;
+  --accent:#455ce9;--accent-strong:#334bd3;--accent-50:#f3f5fe;--accent-100:#e3e8fd;--accent-900:#1d2a78;
+  --ok:#17744a;--ok-bg:#e8f6ee;--warn:#7a4f00;--warn-bg:#fff5dc;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s6:24px;--s8:32px;--s12:48px;--s16:64px;--s24:96px;
+  --t-sm:14px;--t-base:16px;--t-lg:20px;--t-xl:32px;
+  --shadow-card:0 1px 2px rgb(20 21 23/.04),0 6px 24px rgb(20 21 23/.07);
+  --shadow-pop:0 12px 40px rgb(20 21 23/.14);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:var(--t-base)/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--accent-strong)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.w{max-width:1120px;margin:0 auto;padding:0 var(--s6)}
+h1,h2,h3{line-height:1.15;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(36px,5.2vw,56px);font-weight:700}
+h2{font-size:var(--t-xl);font-weight:700}
+h3{font-size:var(--t-lg);font-weight:650;letter-spacing:-.015em}
+p{text-wrap:pretty}
+.muted{color:var(--muted)}
+.eyebrow{font-size:var(--t-sm);font-weight:600;color:var(--accent-strong);letter-spacing:.02em}
+
+/* buttons: padding 1:2, every state */
+.btn{display:inline-flex;align-items:center;gap:var(--s2);font:inherit;font-weight:600;text-decoration:none;border-radius:10px;padding:var(--s3) var(--s6);border:1.5px solid transparent;cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-strong)}
+.btn-primary:active{transform:translateY(1px);background:var(--accent-900)}
+.btn-ghost{color:var(--ink);border-color:var(--line);background:#fff}
+.btn-ghost:hover{border-color:var(--ink);background:var(--accent-50)}
+.btn-ghost:active{transform:translateY(1px)}
+.btn-lg{font-size:var(--t-lg);padding:var(--s4) var(--s8)}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;padding:var(--s4) 0}
+.brand{font-weight:700;color:var(--ink);text-decoration:none}
+.top .btn{padding:var(--s2) var(--s4);font-size:var(--t-sm)}
+
+/* hero */
+.hero{padding-top:var(--s12);padding-bottom:var(--s16);display:grid;gap:var(--s12);align-items:center}
+.hero p.lead{font-size:var(--t-lg);color:var(--muted);margin:var(--s4) 0 var(--s8);max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center}
+.price-note{font-size:var(--t-sm);color:var(--muted);margin-top:var(--s3)}
+@media(min-width:920px){.hero{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);padding-top:var(--s16);padding-bottom:var(--s24)}}
+
+/* drawn windows */
+.win{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-card);overflow:hidden}
+.win-bar{display:flex;align-items:center;gap:6px;height:36px;padding:0 var(--s3);border-bottom:1px solid var(--line);background:#fafafb}
+.win-bar i{width:10px;height:10px;border-radius:50%;background:#d9dbe0}
+.win-bar span{margin-left:var(--s2);font-size:var(--t-sm);color:var(--muted)}
+.win-body{padding:var(--s6)}
+.bubble{background:var(--accent-50);border-radius:14px 14px 4px 14px;padding:var(--s3) var(--s4);margin-left:auto;max-width:86%;width:fit-content}
+.reply{margin-top:var(--s4);font-size:var(--t-sm);line-height:1.6}
+.reply ol{padding:0;list-style:none;display:grid;gap:var(--s3);margin:var(--s3) 0}
+.reply li{border:1px solid var(--line);border-radius:10px;padding:var(--s3) var(--s4)}
+.reply b{display:block;font-size:var(--t-base)}
+.reply .meta{color:var(--muted)}
+.reply .link{color:var(--accent-strong);word-break:break-all}
+.cap{font-size:var(--t-sm);color:var(--muted);margin-top:var(--s3)}
+.mono{font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;background:#f7f8fa;border:1px solid var(--line);border-radius:10px;padding:var(--s4);margin-top:var(--s4);overflow-wrap:anywhere}
+.mono .ok{color:var(--ok);font-weight:600}
+
+section{padding:var(--s16) 0}
+.band{background:var(--accent-50);border-block:1px solid var(--accent-100)}
+.sec-head{max-width:40em;margin-bottom:var(--s8)}
+.sec-head p{margin-top:var(--s3);color:var(--muted);font-size:var(--t-lg)}
+
+/* ask cards */
+.asks{display:grid;gap:var(--s4)}
+.ask{background:#fff;border:1px solid var(--line);border-radius:12px;padding:var(--s4) var(--s6);font-size:var(--t-lg);line-height:1.4}
+.ask small{display:block;font-size:var(--t-sm);color:var(--muted);margin-top:var(--s2)}
+@media(min-width:720px){.asks{grid-template-columns:1fr 1fr}.ask.wide{grid-column:1/-1}}
+
+/* steps */
+.step{display:grid;gap:var(--s8);align-items:center;padding:var(--s12) 0;border-top:1px solid var(--line)}
+.step:first-of-type{border-top:0;padding-top:0}
+.num{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:var(--t-sm);margin-bottom:var(--s3)}
+.step p{margin-top:var(--s3);color:var(--muted)}
+.step ul{margin:var(--s3) 0 0;padding-left:20px;color:var(--muted)}
+.step li{margin-top:var(--s2)}
+.step li b,.step p b{color:var(--ink)}
+@media(min-width:920px){.step{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s16)}}
+.shot{border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-card);overflow:hidden}
+
+/* drawn UI bits */
+.filecard,.keycard{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);border:1px solid var(--line);border-radius:10px;padding:var(--s3) var(--s4)}
+.keycard{margin-top:var(--s3);border-color:var(--accent);background:var(--accent-50)}
+.filecard b,.keycard b{display:block;overflow-wrap:anywhere}
+.keycard b{font:600 14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.filecard small,.keycard small{color:var(--muted);font-size:var(--t-sm)}
+.chip{flex:none;font-size:var(--t-sm);font-weight:600;border:1px solid var(--line);border-radius:8px;padding:var(--s2) var(--s3);background:#fff}
+.chip.solid{background:var(--ink);color:#fff;border-color:var(--ink)}
+.field{margin-top:var(--s4)}
+.field:first-child{margin-top:0}
+.field label{display:block;font-size:var(--t-sm);font-weight:600}
+.field label span{font-weight:400;color:var(--muted)}
+.field div{margin-top:var(--s1);border:1px solid var(--line);border-radius:8px;padding:var(--s2) var(--s3);font-size:var(--t-sm);min-height:38px;background:#fff}
+.field div.empty{color:#9a9da3}
+.field.req div{border-color:var(--accent)}
+.install-row{display:flex;gap:var(--s4);align-items:flex-start}
+.appicon{flex:none;width:48px;height:48px;border-radius:12px;background:var(--ink);display:grid;place-items:center}
+
+/* copy phrase */
+.say{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3);margin-top:var(--s4);background:var(--accent-50);border:1px solid var(--accent-100);border-radius:10px;padding:var(--s3) var(--s4)}
+.say q{font-weight:600;quotes:none}
+.copy{position:relative;font:inherit;font-size:var(--t-sm);font-weight:600;color:var(--accent-strong);background:#fff;border:1px solid var(--accent-100);border-radius:8px;padding:var(--s2) var(--s4);min-height:40px;cursor:pointer;transition:background .15s,border-color .15s}
+.copy:hover{border-color:var(--accent)}
+.copy:active{background:var(--accent-100)}
+.copy[data-done]{color:var(--ok);border-color:var(--ok);background:var(--ok-bg)}
+
+/* two-column facts */
+.cols{display:grid;gap:var(--s8)}
+@media(min-width:820px){.cols{grid-template-columns:1fr 1fr;gap:var(--s12)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:var(--s6)}
+.card h3{margin-bottom:var(--s3)}
+.card ul,.card ol{padding-left:20px;display:grid;gap:var(--s2);color:var(--muted)}
+.card li b{color:var(--ink)}
+.note{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:var(--s3) var(--s4);font-size:var(--t-sm);margin-top:var(--s4)}
+
+/* fixes */
+.fix{display:grid;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.fix div{display:grid;gap:var(--s1);padding:var(--s4) var(--s6);border-top:1px solid var(--line)}
+.fix div:first-child{border-top:0}
+.fix dt{font-weight:600}
+.fix dd{margin:0;color:var(--muted)}
+@media(min-width:820px){.fix div{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:var(--s8)}}
+
+.final{text-align:center}
+.final p{color:var(--muted);font-size:var(--t-lg);margin:var(--s3) auto var(--s8);max-width:32em}
+footer{border-top:1px solid var(--line);padding:var(--s8) 0 var(--s12);font-size:var(--t-sm);color:var(--muted)}
+footer .w{display:grid;gap:var(--s3)}
+footer nav{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s6)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.copy{transition:none}}
+</style>
+</head>
+<body>
+<header class="w"><div class="top"><a class="brand" href="/">Data with Sachin</a><a class="btn btn-primary" href="https://sachinrawat68.gumroad.com/l/amazon-research-mcp">Buy for $5</a></div></header>
+<main>
+<div class="w hero">
+  <div>
+    <p class="eyebrow">Add-on for Claude Desktop on Mac</p>
+    <h1>Find what buyers hate before you build or sell it.</h1>
+    <p class="lead">Ask Claude about any Amazon product or market. It reads the product pages in Chrome and shows you the biggest complaints, with counts.</p>
+    <div class="cta"><a class="btn btn-primary btn-lg" href="https://sachinrawat68.gumroad.com/l/amazon-research-mcp">Buy for $5 on Gumroad</a><a class="btn btn-ghost btn-lg" href="#setup">How to set it up</a></div>
+    <p class="price-note">One payment. One-click install. No Amazon API or account needed.</p>
+  </div>
+  <div>
+    <div class="win" role="img" aria-label="Example chat: asked what buyers complain about in a desk lamp, Claude lists reliability, battery life and quality with the share of negative mentions.">
+      <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>Claude</span></div>
+      <div class="win-body" aria-hidden="true">
+        <div class="bubble">What do buyers complain about most in this desk lamp?</div>
+        <div class="reply">4.0 stars from 1,114 ratings. 16% gave 1 or 2 stars. Biggest complaints:
+          <ol>
+            <li><b>Reliability: 79% negative</b><span class="meta">33 of 42 mentions</span></li>
+            <li><b>Battery life: 68% negative</b><span class="meta">26 of 38 mentions</span></li>
+            <li><b>Quality: 30% negative</b><span class="meta">46 of 153 mentions</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <p class="cap">Real figures for one desk lamp on amazon.in, read on 1 January 2027.</p>
+  </div>
+</div>
+
+<section class="band"><div class="w">
+  <div class="sec-head"><h2>What you can ask</h2><p>Type it the way you would say it. Claude picks the right tool.</p></div>
+  <div class="asks">
+    <div class="ask">“What do buyers complain about most in the top 5 desk lamps?”<small>Adds up complaints across up to 5 products</small></div>
+    <div class="ask">“Find reviews that mention battery or charging, worst first.”<small>Filter by words, stars, verified purchase, photos or date</small></div>
+    <div class="ask">“Compare these three products.”<small>Price, seller, rating, best sellers rank, features and specs</small></div>
+    <div class="ask">“Show me the page metadata of my competitor’s listing.”<small>Title tag, meta description and keywords where present, and their lengths</small></div>
+  </div>
+</div></section>
+
+<section id="setup"><div class="w">
+  <div class="sec-head"><h2>Set it up in three steps</h2><p>No terminal and no config files.</p></div>
+  <div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px">
+    <div class="card"><span class="num">1</span><h3>Buy and download</h3><p class="muted">The Gumroad download page gives you the <b>install file</b> and your <b>licence key</b>.</p></div>
+    <div class="card"><span class="num">2</span><h3>Double-click the file</h3><p class="muted">Claude Desktop opens an install window. Click <b>Install</b>, paste your licence key and enter your Amazon site, such as <b>amazon.com</b>.</p></div>
+    <div class="card"><span class="num">3</span><h3>Ask Claude to check it</h3><p class="muted">Start a new chat and say:</p><div class="say"><q id="phrase">Check that the Amazon Chrome window works.</q><button class="copy" type="button" data-copy="phrase" aria-live="polite">Copy</button></div></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="w">
+  <div class="sec-head"><h2>Before you buy</h2><p>So there are no surprises.</p></div>
+  <div class="cols">
+    <div class="card"><h3>You need</h3><ul>
+      <li>A <b>Mac</b>. Windows is not supported yet</li>
+      <li>The <b>Claude Desktop app</b> and <b>Google Chrome</b></li>
+      <li>An internet connection</li>
+    </ul></div>
+    <div class="card"><h3>What it cannot do</h3><ul>
+      <li><b>It cannot read every review.</b> Amazon shows signed-out visitors about 8 to 13 full reviews per product, and only short quotes on some. The star breakdown covers all ratings, and topic counts cover many more buyers</li>
+      <li>It cannot buy, sign in or touch your Amazon account</li>
+      <li>It is for small lookups, not bulk collection</li>
+      <li>Amazon changes its pages, so a field can come back empty until an update</li>
+    </ul></div>
+  </div>
+  <p class="note" style="max-width:60em"><b>Amazon’s rules:</b> this add-on reads Amazon’s web pages through Chrome. Amazon’s conditions of use restrict automated access, and Amazon may ask for a human check or limit your connection. Using it is your decision. If you earn through Amazon Associates, <a href="/amazon-affiliate-mcp/">Amazon Affiliate for Claude</a> uses Amazon’s official API instead.</p>
+</div></section>
+
+<section class="final"><div class="w">
+  <h2>Know the complaints before you start.</h2>
+  <p>One payment of $5. One licence key works on up to 5 of your own computers.</p>
+  <a class="btn btn-primary btn-lg" href="https://sachinrawat68.gumroad.com/l/amazon-research-mcp">Buy for $5 on Gumroad</a>
+</div></section>
+</main>
+<footer><div class="w">
+  <p>Made by Sachin Rawat. Not made, endorsed or supported by Amazon, Google or Anthropic. Amazon, Chrome and Claude are trademarks of their owners.</p>
+  <nav><a href="/">datawithsachin.com</a><a href="/#claude-mcp">All Claude MCP add-ons</a><a href="/#contact">Contact</a><a href="/privacy/">Privacy notice</a></nav>
+</div></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function (b) {
+  var timer;
+  function show(label, ok) {
+    b.textContent = label;
+    if (ok) b.setAttribute('data-done', ''); else b.removeAttribute('data-done');
+    clearTimeout(timer);
+    timer = setTimeout(function () { b.textContent = 'Copy'; b.removeAttribute('data-done'); }, ok ? 1800 : 4000);
+  }
+  function selectPhrase(el) {
+    var range = document.createRange();
+    range.selectNodeContents(el);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+  // Older browsers and pages without clipboard permission: copy the selected text instead.
+  function fallback(el) {
+    selectPhrase(el);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    if (ok) { window.getSelection().removeAllRanges(); show('Copied', true); }
+    else show('Selected. Now press copy', false);
+  }
+  b.addEventListener('click', function () {
+    var el = document.getElementById(b.dataset.copy);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(el.textContent).then(function () { show('Copied', true); }, function () { fallback(el); });
+    } else fallback(el);
+  });
+});
+</script>
+</body>
+</html>
